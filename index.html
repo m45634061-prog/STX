@@ -474,7 +474,25 @@ function animate() {
     forward /= inputLength;
     sideways /= inputLength;
   }
+if (modelReady && walkBones) {
+  const moving = inputLength > 0.05;
 
+  if (moving) {
+    walkTime += delta * (running ? 12 : 8);
+  }
+
+  const swing = moving ? Math.sin(walkTime) * 0.55 : 0;
+  const kneeSwing = moving ? Math.max(0, Math.sin(walkTime)) * 0.65 : 0;
+
+  walkBones.leftLeg.rotation.x = walkBase.leftLeg + swing;
+  walkBones.rightLeg.rotation.x = walkBase.rightLeg - swing;
+
+  walkBones.leftKnee.rotation.x = walkBase.leftKnee + kneeSwing;
+  walkBones.rightKnee.rotation.x = walkBase.rightKnee + Math.max(0, -Math.sin(walkTime)) * 0.65;
+
+  walkBones.leftArm.rotation.x = walkBase.leftArm - swing * 0.35;
+  walkBones.rightArm.rotation.x = walkBase.rightArm + swing * 0.35;
+}
   const isRunning = running || keys["ShiftLeft"] || keys["ShiftRight"];
   const speed = isRunning ? 8 : 4.5;
 
