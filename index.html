@@ -130,7 +130,9 @@ canvas {
 <div id="message">W A S D للحركة — اسحب الماوس لتدوير الكاميرا</div>
 
 <div id="controls">
-  <div id="joystick"><div id="stick"></div></div>
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
   <button class="action" id="jump">قفز</button>
   <button class="action" id="run">جري</button>
 </div>
@@ -139,10 +141,12 @@ canvas {
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
+// المشهد
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x888888);
 scene.fog = new THREE.Fog(0x888888, 35, 100);
 
+// الكاميرا
 const camera = new THREE.PerspectiveCamera(
   70,
   window.innerWidth / window.innerHeight,
@@ -150,6 +154,7 @@ const camera = new THREE.PerspectiveCamera(
   300
 );
 
+// المحرك
 const renderer = new THREE.WebGLRenderer({
   antialias: true
 });
@@ -170,7 +175,7 @@ sunlight.castShadow = true;
 sunlight.shadow.mapSize.set(2048, 2048);
 scene.add(sunlight);
 
-// الأرضية الرمادية
+// الأرضية
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(200, 200),
   new THREE.MeshStandardMaterial({
@@ -187,69 +192,129 @@ scene.add(ground);
 const player = new THREE.Group();
 scene.add(player);
 
-let walkBones = null;
-let walkBase = {};
-let walkTime = 0;
-let isWalking = false;
+// نظام الحركات
+let mixer = null;
+let modelReady = false;
+let actions = {};
+let currentAction = null;
+let jumpAnimationPlaying = false;
+
+// تشغيل حركة معينة
+function playAnimation(name, loop = true) {
+  const next = actions[name];
+
+  if (!next || next === currentAction) return;
+
+  next.reset();
+  next.setLoop(
+    loop ? THREE.LoopRepeat : THREE.LoopOnce,
+    loop ? Infinity : 1
+  );
+
+  next.clampWhenFinished = !loop;
+  next.play();
+
+  if (currentAction) {
+    next.crossFadeFrom(currentAction, 0.2, true);
+  }
+
+  currentAction = next;
+}
+
+// البحث عن الحركة حسب اسمها
+function findAnimation(names, keywords) {
+  return names.find((name) =>
+    keywords.some((keyword) => name.toLowerCase().includes(keyword))
+  );
+}
+
+// تحميل الشخصية
 const loader = new GLTFLoader();
 
 loader.load(
-"./warrior_storm_city.glb",
+  "./warrior_storm_city.glb",
+
   (gltf) => {
-const model = gltf.scene;
-  
+    const model = gltf.scene;
+
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+
+    const scale = 0.5 / Math.max(size.y, 0.001);
+    model.scale.setScalar(scale);
+
+    const scaledBox = new THREE.Box3().setFromObject(model);
+    model.position.y -= scaledBox.min.y;
+
     model.traverse((object) => {
-  if (object.isBone) {
-    console.log("BONE:", object.name);
-  }
-});
-
-const box = new THREE.Box3().setFromObject(model);
-const size = box.getSize(new THREE.Vector3());
-if (modelReady && walkBones) {
-  const moving = inputLength > 0.05;
-
-  if (moving) {
-    walkTime += delta * (running ? 12 : 8);
-  }
-
-  const swing = moving ? Math.sin(walkTime) * 0.55 : 0;
-  const kneeSwing = moving ? Math.max(0, Math.sin(walkTime)) * 0.65 : 0;
-
-  walkBones.leftLeg.rotation.x = walkBase.leftLeg + swing;
-  walkBones.rightLeg.rotation.x = walkBase.rightLeg - swing;
-
-  walkBones.leftKnee.rotation.x = walkBase.leftKnee + kneeSwing;
-  walkBones.rightKnee.rotation.x = walkBase.rightKnee + Math.max(0, -Math.sin(walkTime)) * 0.65;
-
-  walkBones.leftArm.rotation.x = walkBase.leftArm - swing * 0.35;
-  walkBones.rightArm.rotation.x = walkBase.rightArm + swing * 0.35;
-}
-const scale = 0.5 / Math.max(size.y, 0.001);
-model.scale.setScalar(scale);
-
-const scaledBox = new THREE.Box3().setFromObject(model);
-model.position.y -= scaledBox.min.y;
-
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
 
     player.add(model);
 
-   console.log("عدد الحركات:", gltf.animations.length);
+    // قراءة الحركات الموجودة في الملف
+    console.log("عدد الحركات:", gltf.animations.length);
 
-gltf.animations.forEach((animation, index) => {
-  console.log(index, animation.name);
-});
+    gltf.animations.forEach((animation, index) => {
+      console.log(index, animation.name);
+    });
 
-if (gltf.animations.length > 0) {
-  mixer = new THREE.AnimationMixer(model);
-  const idle = mixer.clipAction(gltf.animations[0]);
-  idle.play();
-}
+    if (gltf.animations.length > 0) {
+      mixer = new THREE.AnimationMixer(model);
+
+      const names = gltf.animations.map((clip) => clip.name);
+
+      const idleName = findAnimation(names, ["idle"]);
+      const walkName = findAnimation(names, ["walk"]);
+      const runName = findAnimation(names, ["run"]);
+      const jumpName = findAnimation(names, ["jump"]);
+
+      for (const clip of gltf.animations) {
+        const name = clip.name;
+
+        if (
+          name === idleName ||
+          name === walkName ||
+          name === runName ||
+          name === jumpName
+        ) {
+          actions[
+            name === idleName ? "Idle" :
+            name === walkName ? "Walk" :
+            name === runName ? "Run" :
+            "Jump"
+          ] = mixer.clipAction(clip);
+        }
+      }
+
+      if (actions.Idle) {
+        playAnimation("Idle");
+      } else {
+        const firstAction = mixer.clipAction(gltf.animations[0]);
+        firstAction.play();
+        currentAction = firstAction;
+      }
+
+      mixer.addEventListener("finished", (event) => {
+        if (event.action === actions.Jump) {
+          jumpAnimationPlaying = false;
+        }
+      });
+
+      console.log("الحركات المتاحة:", Object.keys(actions));
+    } else {
+      console.warn("ملف الشخصية لا يحتوي على حركات.");
+    }
 
     modelReady = true;
     document.getElementById("loading").style.display = "none";
   },
+
   undefined,
+
   (error) => {
     document.getElementById("loading").textContent =
       "تعذر تحميل الشخصية. تحقق من مسار ملف GLB.";
@@ -259,6 +324,7 @@ if (gltf.animations.length > 0) {
 
 // حالة اللاعب
 const keys = {};
+
 let velocityY = 0;
 let onGround = true;
 
@@ -270,6 +336,7 @@ let cameraDistance = 4;
 
 let joystickX = 0;
 let joystickY = 0;
+
 let running = false;
 let jumpPressed = false;
 
@@ -311,6 +378,7 @@ window.addEventListener("pointermove", (event) => {
   const dy = event.clientY - lastY;
 
   cameraAngle -= dx * 0.005;
+
   cameraPitch = THREE.MathUtils.clamp(
     cameraPitch + dy * 0.003,
     -0.15,
@@ -339,6 +407,7 @@ joystick.addEventListener("pointermove", (event) => {
 
 function updateJoystick(event) {
   const rect = joystick.getBoundingClientRect();
+
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
 
@@ -371,15 +440,16 @@ joystick.addEventListener("pointercancel", stopJoystick);
 
 // أزرار الهاتف
 const jumpButton = document.getElementById("jump");
-jumpButton.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
+
+jumpButton.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
   jumpPressed = true;
 });
 
 const runButton = document.getElementById("run");
 
-runButton.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
+runButton.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
   running = true;
 });
 
@@ -388,6 +458,10 @@ runButton.addEventListener("pointerup", () => {
 });
 
 runButton.addEventListener("pointercancel", () => {
+  running = false;
+});
+
+runButton.addEventListener("lostpointercapture", () => {
   running = false;
 });
 
@@ -418,10 +492,9 @@ function animate() {
 
   const delta = Math.min(clock.getDelta(), 0.05);
 
-  if (mixer) mixer.update(delta);
-  if (modelReady && mixer) {
-  console.log("Animation mixer active");
-}
+  if (mixer) {
+    mixer.update(delta);
+  }
 
   let forward = 0;
   let sideways = 0;
@@ -440,28 +513,13 @@ function animate() {
     forward /= inputLength;
     sideways /= inputLength;
   }
-if (modelReady && walkBones) {
-  const moving = inputLength > 0.05;
 
-  if (moving) {
-    walkTime += delta * (running ? 12 : 8);
-  }
+  const isRunning =
+    running || keys["ShiftLeft"] || keys["ShiftRight"];
 
-  const swing = moving ? Math.sin(walkTime) * 0.55 : 0;
-  const kneeSwing = moving ? Math.max(0, Math.sin(walkTime)) * 0.65 : 0;
-
-  walkBones.leftLeg.rotation.x = walkBase.leftLeg + swing;
-  walkBones.rightLeg.rotation.x = walkBase.rightLeg - swing;
-
-  walkBones.leftKnee.rotation.x = walkBase.leftKnee + kneeSwing;
-  walkBones.rightKnee.rotation.x = walkBase.rightKnee + Math.max(0, -Math.sin(walkTime)) * 0.65;
-
-  walkBones.leftArm.rotation.x = walkBase.leftArm - swing * 0.35;
-  walkBones.rightArm.rotation.x = walkBase.rightArm + swing * 0.35;
-}
-  const isRunning = running || keys["ShiftLeft"] || keys["ShiftRight"];
   const speed = isRunning ? 8 : 4.5;
 
+  // الحركة
   if (modelReady && inputLength > 0.05) {
     const moveX =
       -Math.sin(cameraAngle) * forward +
@@ -485,9 +543,12 @@ if (modelReady && walkBones) {
   }
 
   // القفز والجاذبية
+  let justJumped = false;
+
   if (jumpPressed && onGround) {
     velocityY = 7;
     onGround = false;
+    justJumped = true;
   }
 
   jumpPressed = false;
@@ -499,6 +560,26 @@ if (modelReady && walkBones) {
     player.position.y = 0;
     velocityY = 0;
     onGround = true;
+  }
+
+  // اختيار الحركة المناسبة
+  if (modelReady) {
+    if (justJumped && actions.Jump) {
+      jumpAnimationPlaying = true;
+      playAnimation("Jump", false);
+    }
+
+    if (!jumpAnimationPlaying) {
+      if (inputLength > 0.05) {
+        if (isRunning && actions.Run) {
+          playAnimation("Run");
+        } else if (actions.Walk) {
+          playAnimation("Walk");
+        }
+      } else if (actions.Idle) {
+        playAnimation("Idle");
+      }
+    }
   }
 
   updateCamera();
@@ -515,7 +596,7 @@ window.addEventListener("resize", () => {
 
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
-</script>
 
+</script>
 </body>
 </html>
