@@ -312,7 +312,88 @@ sandTextureLoader.load(
     console.log("STORM CITY: Beach sand loaded!");
   }
 );
+// ======================================
+// STORM CITY - NATURAL SAND BEACHES
+// ======================================
 
+function createBeachStrip(side) {
+  const segments = 100;
+  const rows = 10;
+  const beachWidth = 55;
+
+  const vertices = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let i = 0; i <= segments; i++) {
+    const t = -500 + (i / segments) * 1000;
+
+    for (let j = 0; j <= rows; j++) {
+      const inward = (j / rows) * beachWidth;
+
+      let x = t;
+      let z = t;
+
+      if (side === "north") {
+        x = t;
+        z = -500 + inward;
+      } else if (side === "south") {
+        x = t;
+        z = 500 - inward;
+      } else if (side === "west") {
+        x = -500 + inward;
+        z = t;
+      } else if (side === "east") {
+        x = 500 - inward;
+        z = t;
+      }
+
+      const y = getStormTerrainHeight(x, z) + 0.18;
+
+      vertices.push(x, y, z);
+      uvs.push(i / segments * 12, j / rows * 3);
+    }
+  }
+
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < rows; j++) {
+      const a = i * (rows + 1) + j;
+      const b = a + rows + 1;
+      const c = a + 1;
+      const d = b + 1;
+
+      indices.push(a, b, c);
+      indices.push(b, d, c);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(vertices, 3)
+  );
+
+  geometry.setAttribute(
+    "uv",
+    new THREE.Float32BufferAttribute(uvs, 2)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const beach = new THREE.Mesh(geometry, sandMaterial);
+  beach.receiveShadow = true;
+
+  scene.add(beach);
+}
+
+createBeachStrip("north");
+createBeachStrip("south");
+createBeachStrip("east");
+createBeachStrip("west");
+
+console.log("STORM CITY: Natural beaches created!");
 console.log("STORM CITY: Surrounding ocean loaded!");
   
 // اللاعب
