@@ -214,6 +214,18 @@ const leftKnee = bones["mixamorig7LeftLeg"];
 const rightKnee = bones["mixamorig7RightLeg"];
 const leftArm = bones["mixamorig7LeftArm"];
 const rightArm = bones["mixamorig7RightArm"];
+    walkBones = {
+  leftLeg,
+  rightLeg,
+  leftKnee,
+  rightKnee,
+  leftArm,
+  rightArm
+};
+
+for (const [name, bone] of Object.entries(walkBones)) {
+  walkBase[name] = bone.rotation.x;
+}
     model.traverse((object) => {
   if (object.isBone) {
     console.log("BONE:", object.name);
