@@ -293,10 +293,15 @@ grassLoader.load(
 
     const dummy = new THREE.Object3D();
 
-    for (let i = 0; i < grassCount; i++) {
-      const x = Math.random() * 1000 - 500;
-      const z = Math.random() * 1000 - 500;
+   const gridSize = Math.ceil(Math.sqrt(grassCount));
+const spacing = 1000 / gridSize;
 
+for (let i = 0; i < grassCount; i++) {
+  const row = Math.floor(i / gridSize);
+  const col = i % gridSize;
+
+  const x = -500 + col * spacing + Math.random() * spacing;
+  const z = -500 + row * spacing + Math.random() * spacing;
       const scale = grassScale * (0.8 + Math.random() * 0.4);
 
       dummy.position.set(
