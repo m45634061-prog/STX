@@ -352,7 +352,7 @@ function createBeachStrip(side) {
      const y = getStormTerrainHeight(x, z) + 0.03;
 
       vertices.push(x, y, z);
-      uvs.push(i / segments * 12, j / rows * 3);
+  uvs.push(i / segments * 3, j / rows);
     }
   }
 
