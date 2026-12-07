@@ -335,19 +335,19 @@ function createBeachStrip(side) {
       let x = t;
       let z = t;
 
-      if (side === "north") {
-        x = t;
-        z = -500 + inward;
-      } else if (side === "south") {
-        x = t;
-        z = 500 - inward;
-      } else if (side === "west") {
-        x = -500 + inward;
-        z = t;
-      } else if (side === "east") {
-        x = 500 - inward;
-        z = t;
-      }
+    if (side === "north") {
+  x = t;
+  z = -500 - inward;
+} else if (side === "south") {
+  x = t;
+  z = 500 + inward;
+} else if (side === "west") {
+  x = -500 - inward;
+  z = t;
+} else if (side === "east") {
+  x = 500 + inward;
+  z = t;
+}
 
      const y = getStormTerrainHeight(x, z) + 0.03;
 
