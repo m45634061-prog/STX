@@ -568,6 +568,41 @@ function updateCamera() {
 
   camera.lookAt(cameraTarget);
 }
+  
+function getStormTerrainHeight(worldX, worldZ) {
+  const x = worldX;
+  const z = -worldZ;
+
+  function hill(x, z, cx, cz, radius, height) {
+    const dx = x - cx;
+    const dz = z - cz;
+
+    return height * Math.exp(
+      -(dx * dx + dz * dz) / (radius * radius)
+    );
+  }
+
+  let height =
+    Math.sin(x * 0.012) * Math.cos(z * 0.009) * 5 +
+    Math.sin(z * 0.018 + x * 0.006) * 3;
+
+  height += hill(x, z, -260, -180, 130, 32);
+  height += hill(x, z, 250, 170, 150, 27);
+  height += hill(x, z, -180, 260, 120, 22);
+  height += hill(x, z, 300, -250, 140, 30);
+
+  height -= hill(x, z, 20, -300, 170, 9);
+  height -= hill(x, z, -320, 100, 130, 7);
+
+  const distance = Math.sqrt(x * x + z * z);
+
+  const blend = THREE.MathUtils.smoothstep(
+    distance, 85, 190
+  );
+
+  return height * blend;
+}
+
 
 // حلقة اللعبة
 function animate() {
