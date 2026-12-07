@@ -232,8 +232,16 @@ function findAnimation(names, keywords) {
 // تحميل الشخصية
 const loader = new GLTFLoader();
   // نظام العشب الواقعي في STORM CITY
-const grassLoader = new GLTFLoader();
+const ktx2Loader = new KTX2Loader();
 
+ktx2Loader.setTranscoderPath(
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/"
+);
+
+ktx2Loader.detectSupport(renderer);
+
+const grassLoader = new GLTFLoader();
+grassLoader.setKTX2Loader(ktx2Loader);
 Promise.all([
   grassLoader.loadAsync("./grass-clump-v1-lod0.glb"),
   grassLoader.loadAsync("./grass-clump-v1-lod1.glb"),
