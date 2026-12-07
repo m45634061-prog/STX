@@ -335,7 +335,11 @@ const shorelineWaves = 9;
   Math.sin(t * 0.035) * shorelineWaves +
   Math.sin(t * 0.012 + 2) * (shorelineWaves * 0.6);
 
-const inward = (j / rows) * beachWidth + wave * (1 - j / rows);
+const inward = THREE.MathUtils.clamp(
+  (j / rows) * beachWidth + wave * (1 - j / rows),
+  0,
+  beachWidth
+);
 
       let x = t;
       let z = t;
