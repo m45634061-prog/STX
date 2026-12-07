@@ -674,11 +674,20 @@ function animate() {
   velocityY -= 18 * delta;
   player.position.y += velocityY * delta;
 
-  if (player.position.y <= 0) {
-    player.position.y = 0;
-    velocityY = 0;
-    onGround = true;
-  }
+ 
+const terrainHeight = getStormTerrainHeight(
+  player.position.x,
+  player.position.z
+);
+
+if (player.position.y <= terrainHeight) {
+  player.position.y = terrainHeight;
+  velocityY = 0;
+  onGround = true;
+} else {
+  onGround = false;
+}
+
 
   // اختيار الحركة المناسبة
   if (modelReady) {
