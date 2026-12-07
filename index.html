@@ -267,6 +267,30 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
+  // ======================================
+// STORM CITY - SURROUNDING OCEAN
+// ======================================
+
+const oceanGeometry = new THREE.PlaneGeometry(1800, 1800);
+
+const oceanMaterial = new THREE.MeshStandardMaterial({
+  color: 0x087fa5,
+  roughness: 0.22,
+  metalness: 0.25
+});
+
+const ocean = new THREE.Mesh(
+  oceanGeometry,
+  oceanMaterial
+);
+
+ocean.rotation.x = -Math.PI / 2;
+ocean.position.y = -8;
+ocean.receiveShadow = true;
+
+scene.add(ocean);
+
+console.log("STORM CITY: Surrounding ocean loaded!");
   
 // اللاعب
 const player = new THREE.Group();
