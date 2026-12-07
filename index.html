@@ -144,14 +144,14 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // المشهد
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x888888);
-scene.fog = new THREE.Fog(0x888888, 35, 100);
+scene.fog = new THREE.Fog(0x888888, 350, 1300);
 
 // الكاميرا
 const camera = new THREE.PerspectiveCamera(
   70,
   window.innerWidth / window.innerHeight,
-  0.1,
-  300
+ 0.1,
+1500
 );
 
 // المحرك
