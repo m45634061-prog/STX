@@ -230,6 +230,60 @@ function findAnimation(names, keywords) {
 
 // تحميل الشخصية
 const loader = new GLTFLoader();
+  // نظام العشب الواقعي في STORM CITY
+const grassLoader = new GLTFLoader();
+
+Promise.all([
+  grassLoader.loadAsync("./grass-clump-v1-lod0.glb"),
+  grassLoader.loadAsync("./grass-clump-v1-lod1.glb"),
+  grassLoader.loadAsync("./grass-clump-v1-lod2.glb")
+]).then(([lod0, lod1, lod2]) => {
+
+  const grassModels = [
+    lod0.scene,
+    lod1.scene,
+    lod2.scene
+  ];
+
+  function createGrass(x, z) {
+    const grass = new THREE.LOD();
+
+    grassModels.forEach((model, index) => {
+      const plant = model.clone(true);
+
+      const box = new THREE.Box3().setFromObject(plant);
+      const size = box.getSize(new THREE.Vector3());
+
+      const height = size.y || 1;
+      const scale = 0.8 / height;
+
+      plant.scale.setScalar(scale);
+
+      const newBox = new THREE.Box3().setFromObject(plant);
+      plant.position.y -= newBox.min.y;
+
+      grass.addLevel(plant, [0, 45, 110][index]);
+    });
+
+    grass.position.set(x, 0, z);
+    grass.rotation.y = Math.random() * Math.PI * 2;
+
+    scene.add(grass);
+  }
+
+  // توزيع العشب على كامل المدينة
+  for (let i = 0; i < 220; i++) {
+    const x = Math.random() * 1000 - 500;
+    const z = Math.random() * 1000 - 500;
+
+    createGrass(x, z);
+  }
+
+  console.log("STORM CITY: Grass loaded!");
+
+}).catch(error => {
+  console.error("Grass loading error:", error);
+});
 
 loader.load(
 "./warrior_storm_city%20(1).glb",
