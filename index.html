@@ -405,6 +405,9 @@ function animate() {
   const delta = Math.min(clock.getDelta(), 0.05);
 
   if (mixer) mixer.update(delta);
+  if (modelReady && mixer) {
+  console.log("Animation mixer active");
+}
 
   let forward = 0;
   let sideways = 0;
