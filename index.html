@@ -331,7 +331,11 @@ const shorelineWaves = 9;
     const t = -500 + (i / segments) * 1000;
 
     for (let j = 0; j <= rows; j++) {
-      const inward = (j / rows) * beachWidth;
+     const wave =
+  Math.sin(t * 0.035) * shorelineWaves +
+  Math.sin(t * 0.012 + 2) * (shorelineWaves * 0.6);
+
+const inward = (j / rows) * beachWidth + wave * (1 - j / rows);
 
       let x = t;
       let z = t;
