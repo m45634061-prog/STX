@@ -196,6 +196,11 @@ loader.load(
   "./warrior_rigged_idle%20(1).glb",
   (gltf) => {
 const model = gltf.scene;
+    model.traverse((object) => {
+  if (object.isBone) {
+    console.log("BONE:", object.name);
+  }
+});
 
 const box = new THREE.Box3().setFromObject(model);
 const size = box.getSize(new THREE.Vector3());
