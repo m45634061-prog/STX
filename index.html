@@ -178,13 +178,44 @@ sunlight.shadow.mapSize.set(2048, 2048);
 scene.add(sunlight);
 
 // أرضية المدينة
+
+const grassTextureLoader = new THREE.TextureLoader();
+
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffffff,
+  roughness: 1,
+  metalness: 0
+});
+
+grassTextureLoader.load(
+  "./lush-lawn-grass-2k.jpg",
+  (texture) => {
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+
+    texture.repeat.set(100, 100);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    groundMaterial.map = texture;
+    groundMaterial.needsUpdate = true;
+
+    console.log("STORM CITY: Grass ground texture loaded!");
+  },
+  undefined,
+  (error) => {
+    console.error("Ground texture error:", error);
+  }
+);
+
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(1000, 1000),
-  new THREE.MeshStandardMaterial({
-    color: 0x4f8f3a,
-    roughness: 1
-  })
+  groundMaterial
 );
+
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
 
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
