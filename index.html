@@ -289,6 +289,29 @@ ocean.position.y = -8;
 ocean.receiveShadow = true;
 
 scene.add(ocean);
+  // STORM CITY - BEACH SAND TEXTURE
+const sandTextureLoader = new THREE.TextureLoader();
+
+const sandMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffffff,
+  roughness: 1,
+  metalness: 0
+});
+
+sandTextureLoader.load(
+  encodeURI("./Sable doré sculpté par le vent.png"),
+  (texture) => {
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(12, 12);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    sandMaterial.map = texture;
+    sandMaterial.needsUpdate = true;
+
+    console.log("STORM CITY: Beach sand loaded!");
+  }
+);
 
 console.log("STORM CITY: Surrounding ocean loaded!");
   
