@@ -471,11 +471,14 @@ const cameraTarget = new THREE.Vector3();
 function updateCamera() {
   const horizontal = Math.cos(cameraPitch) * cameraDistance;
 
-  cameraTarget.set(
+  cameraTarget.lerp(
+  new THREE.Vector3(
     player.position.x,
     player.position.y + 1.35,
     player.position.z
-  );
+  ),
+  0.12
+);
 
   camera.position.set(
     player.position.x + Math.sin(cameraAngle) * horizontal,
