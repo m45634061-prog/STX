@@ -215,11 +215,17 @@ model.position.y -= scaledBox.min.y;
 
     player.add(model);
 
-    if (gltf.animations.length > 0) {
-      mixer = new THREE.AnimationMixer(model);
-      const idle = mixer.clipAction(gltf.animations[0]);
-      idle.play();
-    }
+   console.log("عدد الحركات:", gltf.animations.length);
+
+gltf.animations.forEach((animation, index) => {
+  console.log(index, animation.name);
+});
+
+if (gltf.animations.length > 0) {
+  mixer = new THREE.AnimationMixer(model);
+  const idle = mixer.clipAction(gltf.animations[0]);
+  idle.play();
+}
 
     modelReady = true;
     document.getElementById("loading").style.display = "none";
