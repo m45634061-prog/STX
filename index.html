@@ -197,32 +197,7 @@ loader.load(
 "./warrior_storm_city.glb",
   (gltf) => {
 const model = gltf.scene;
-    const bones = {};
-
-model.traverse((object) => {
-  if (object.isBone) {
-    bones[object.name] = object;
-  }
-});
-
-const leftLeg = bones["mixamorig7LeftUpLeg"];
-const rightLeg = bones["mixamorig7RightUpLeg"];
-const leftKnee = bones["mixamorig7LeftLeg"];
-const rightKnee = bones["mixamorig7RightLeg"];
-const leftArm = bones["mixamorig7LeftArm"];
-const rightArm = bones["mixamorig7RightArm"];
-    walkBones = {
-  leftLeg,
-  rightLeg,
-  leftKnee,
-  rightKnee,
-  leftArm,
-  rightArm
-};
-
-for (const [name, bone] of Object.entries(walkBones)) {
-  walkBase[name] = bone.rotation.x;
-}
+  
     model.traverse((object) => {
   if (object.isBone) {
     console.log("BONE:", object.name);
