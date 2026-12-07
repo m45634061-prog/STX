@@ -243,6 +243,7 @@ ktx2Loader.detectSupport(renderer);
 
 const grassLoader = new GLTFLoader();
 grassLoader.setKTX2Loader(ktx2Loader);
+  grassLoader.setMeshoptDecoder(MeshoptDecoder);
 Promise.all([
   grassLoader.loadAsync("./grass-clump-v1-lod0.glb"),
   grassLoader.loadAsync("./grass-clump-v1-lod1.glb"),
