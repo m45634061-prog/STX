@@ -201,9 +201,6 @@ model.scale.setScalar(0.005);
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
 
-    const scale = 1.8 / Math.max(size.y, 0.001);
-    model.scale.setScalar(scale);
-
     const scaledBox = new THREE.Box3().setFromObject(model);
     model.position.y -= scaledBox.min.y;
 
