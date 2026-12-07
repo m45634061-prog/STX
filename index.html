@@ -331,9 +331,17 @@ const shorelineWaves = 9;
     const t = -500 + (i / segments) * 1000;
 
     for (let j = 0; j <= rows; j++) {
-     const wave =
-  Math.sin(t * 0.035) * shorelineWaves +
-  Math.sin(t * 0.012 + 2) * (shorelineWaves * 0.6);
+   const sideOffset = {
+  north: 0,
+  south: 2.4,
+  east: 4.8,
+  west: 7.2
+}[side];
+
+const wave =
+  Math.sin(t * 0.035 + sideOffset) * shorelineWaves +
+  Math.sin(t * 0.012 + sideOffset * 1.7) *
+  (shorelineWaves * 0.6);
 
 const inward = THREE.MathUtils.clamp(
   (j / rows) * beachWidth + wave * (1 - j / rows),
