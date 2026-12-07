@@ -349,7 +349,18 @@ function createBeachStrip(side) {
   z = t;
 }
 
-     const y = getStormTerrainHeight(x, z) + 0.03;
+ const edgeX = THREE.MathUtils.clamp(x, -500, 500);
+const edgeZ = THREE.MathUtils.clamp(z, -500, 500);
+
+const edgeHeight = getStormTerrainHeight(edgeX, edgeZ);
+
+const beachProgress = inward / beachWidth;
+
+const y = THREE.MathUtils.lerp(
+  edgeHeight,
+  -8,
+  beachProgress
+) + 0.03;
 
       vertices.push(x, y, z);
   uvs.push(i / segments * 3, j / rows);
