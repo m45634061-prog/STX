@@ -177,11 +177,54 @@ sunlight.castShadow = true;
 sunlight.shadow.mapSize.set(2048, 2048);
 scene.add(sunlight);
 
-// الأرضية
+// أرضية عشبية واقعية تغطي المدينة
+const grassCanvas = document.createElement("canvas");
+grassCanvas.width = 512;
+grassCanvas.height = 512;
+
+const ctx = grassCanvas.getContext("2d");
+
+// اللون الأساسي
+ctx.fillStyle = "#477d32";
+ctx.fillRect(0, 0, 512, 512);
+
+// تفاصيل العشب
+for (let i = 0; i < 12000; i++) {
+  const x = Math.random() * 512;
+  const y = Math.random() * 512;
+
+  const colors = [
+    "#548d38",
+    "#659b43",
+    "#3d702d",
+    "#79a94b",
+    "#477b31"
+  ];
+
+  ctx.strokeStyle = colors[
+    Math.floor(Math.random() * colors.length)
+  ];
+
+  ctx.lineWidth = 1 + Math.random() * 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(
+    x + (Math.random() - 0.5) * 5,
+    y - 2 - Math.random() * 7
+  );
+  ctx.stroke();
+}
+
+const grassTexture = new THREE.CanvasTexture(grassCanvas);
+grassTexture.wrapS = THREE.RepeatWrapping;
+grassTexture.wrapT = THREE.RepeatWrapping;
+grassTexture.repeat.set(60, 60);
+grassTexture.colorSpace = THREE.SRGBColorSpace;
+
 const ground = new THREE.Mesh(
- new THREE.PlaneGeometry(1000, 1000),
+  new THREE.PlaneGeometry(1000, 1000),
   new THREE.MeshStandardMaterial({
-color: 0x4f8f3a,
+    map: grassTexture,
     roughness: 1
   })
 );
@@ -189,7 +232,6 @@ color: 0x4f8f3a,
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
-
 // اللاعب
 const player = new THREE.Group();
 scene.add(player);
