@@ -897,6 +897,39 @@ ktx2Loader.setTranscoderPath(
 );
 ktx2Loader.detectSupport(renderer);
 loader.setKTX2Loader(ktx2Loader);
+  // ======================================
+// STORM CITY - CENTRAL TOWER
+// ======================================
+
+loader.load(
+  "./STORM_TOWER_balcony_doors.glb",
+  (gltf) => {
+    const stormTower = gltf.scene;
+
+    stormTower.position.set(0, 0, 0);
+
+    stormTower.traverse((object) => {
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+
+    scene.add(stormTower);
+
+    console.log("STORM TOWER loaded!");
+    console.log(
+      "Tower dimensions:",
+      new THREE.Box3()
+        .setFromObject(stormTower)
+        .getSize(new THREE.Vector3())
+    );
+  },
+  undefined,
+  (error) => {
+    console.error("STORM TOWER loading error:", error);
+  }
+);
 
 // مسار الشخصية
 loader.load(
