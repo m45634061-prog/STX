@@ -907,17 +907,7 @@ function animate() {
     }
   }
 
-  // بعد ترك الماوس، تلحق الكاميرا بظهر الشخصية بسلاسة
-  if (!dragging) {
-    const cameraBehindPlayer = player.rotation.y + Math.PI;
 
-    cameraAngle = THREE.MathUtils.damp(
-      cameraAngle,
-      cameraBehindPlayer,
-      8,
-      delta
-    );
-  }
 
   updateCamera();
   renderer.render(scene, camera);
