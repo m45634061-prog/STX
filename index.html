@@ -946,6 +946,7 @@ hemisphereLight.intensity = THREE.MathUtils.lerp(
 
   moon.visible = !isDay;
   stars.visible = !isDay;
+  starMaterial.opacity = isDay ? 0 : 1 - twilight;
 }
 
 // حلقة اللعبة
