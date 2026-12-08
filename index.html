@@ -381,6 +381,9 @@ for (const star of starCatalog) {
     Math.sin(dec) * starRadius,
     Math.cos(dec) * Math.sin(ra) * starRadius
   );
+
+  const color = getStarColor(star[0]);
+  starColors.push(color.r, color.g, color.b);
 }
 
 const starGeometry = new THREE.BufferGeometry();
