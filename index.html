@@ -396,8 +396,18 @@ for (const connection of constellationConnections) {
   }
 }
 
-const constellationGeometry = new THREE.BufferGeometry();
+// هندسة خطوط الكوكبات
+const lineGeometry = new THREE.BufferGeometry();
 
+lineGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(
+    constellationLinePositions,
+    3
+  )
+);
+
+// مادة خطوط الكوكبات
 const constellationLineMaterial = new THREE.LineBasicMaterial({
   color: 0x9fc9ff,
   transparent: true,
@@ -405,29 +415,13 @@ const constellationLineMaterial = new THREE.LineBasicMaterial({
   depthWrite: false
 });
 
+// رسم خطوط الكوكبات
 const constellationLines = new THREE.LineSegments(
-  new THREE.BufferGeometry(),
-  constellationLineMaterial
-);
-
-const linePositions = new Float32Array(
-  constellationLinePositions
-);
-
-const lineGeometry = new THREE.BufferGeometry();
-
-lineGeometry.setAttribute(
-  "position",
-  new THREE.BufferAttribute(linePositions, 3)
-);
-
-const constellationLinesFinal = new THREE.LineSegments(
   lineGeometry,
   constellationLineMaterial
 );
 
-starField.add(constellationLinesFinal);
-
+starField.add(constellationLines);
 scene.add(starField);
 stars.visible = false;
 scene.fog = new THREE.Fog(0x9bc9e8, 350, 1300);
