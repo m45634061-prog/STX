@@ -298,7 +298,25 @@ const sandMaterial = new THREE.MeshStandardMaterial({
   metalness: 0,
   side: THREE.DoubleSide
 });
+function createBeachFencePost(x, z, height = 1.4) {
+  const post = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, height, 0.18),
+    beachFenceMaterial
+  );
 
+  const groundY = getStormTerrainHeight(x, z);
+
+  post.position.set(
+    x,
+    groundY + height / 2,
+    z
+  );
+
+  post.castShadow = true;
+  post.receiveShadow = true;
+
+  scene.add(post);
+}
 sandTextureLoader.load(
   encodeURI("./Sable doré sculpté par le vent.png"),
   (texture) => {
