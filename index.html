@@ -393,6 +393,10 @@ starGeometry.setAttribute(
   "position",
   new THREE.Float32BufferAttribute(starPositions, 3)
 );
+  starGeometry.setAttribute(
+  "color",
+  new THREE.Float32BufferAttribute(starColors, 3)
+);
 
 const starMaterial = new THREE.PointsMaterial({
   color: 0xffffff,
