@@ -321,110 +321,48 @@ function createBeachStrip(side) {
   const segments = 100;
   const rows = 10;
   const beachWidth = 65;
-const shorelineWaves = 3;
-
   const vertices = [];
   const uvs = [];
   const indices = [];
+for (let i = 0; i <= segments; i++) {
+  const t = -500 + (i / segments) * 1000;
 
-  for (let i = 0; i <= segments; i++) {
-    const t = -500 + (i / segments) * 1000;
+  for (let j = 0; j <= rows; j++) {
+    const inward = (j / rows) * beachWidth;
 
-    for (let j = 0; j <= rows; j++) {
-   const sideOffset = {
-  north: 0,
-  south: 2.4,
-  east: 4.8,
-  west: 7.2
-}[side];
-
-const wave =
-  Math.sin(t * 0.018 + sideOffset) * shorelineWaves +
-  Math.sin(t * 0.012 + sideOffset * 1.7) *
-  (shorelineWaves * 0.6);
-
-const inward = THREE.MathUtils.clamp(
-  (j / rows) * beachWidth + wave * (1 - j / rows),
-  0,
-  beachWidth
-);
-
-      let x = t;
-      let z = t;
+    let x = t;
+    let z = t;
 
     if (side === "north") {
-  x = t;
-  z = -500 - inward;
-} else if (side === "south") {
-  x = t;
-  z = 500 + inward;
-} else if (side === "west") {
-  x = -500 - inward;
-  z = t;
-} else if (side === "east") {
-  x = 500 + inward;
-  z = t;
-}
-
- const edgeX = THREE.MathUtils.clamp(x, -500, 500);
-const edgeZ = THREE.MathUtils.clamp(z, -500, 500);
-
-const edgeHeight = getStormTerrainHeight(edgeX, edgeZ);
-
-const beachProgress = inward / beachWidth;
-
-const y = THREE.MathUtils.lerp(
-  edgeHeight,
-  -8,
-  beachProgress
-) + 0.03;
-
-      vertices.push(x, y, z);
-  uvs.push(i / segments * 3, j / rows);
+      x = t;
+      z = -500 - inward;
+    } else if (side === "south") {
+      x = t;
+      z = 500 + inward;
+    } else if (side === "west") {
+      x = -500 - inward;
+      z = t;
+    } else if (side === "east") {
+      x = 500 + inward;
+      z = t;
     }
+
+    const edgeX = THREE.MathUtils.clamp(x, -500, 500);
+    const edgeZ = THREE.MathUtils.clamp(z, -500, 500);
+
+    const edgeHeight = getStormTerrainHeight(edgeX, edgeZ);
+    const beachProgress = inward / beachWidth;
+
+    const y = THREE.MathUtils.lerp(
+      edgeHeight,
+      -8,
+      beachProgress
+    ) + 0.03;
+
+    vertices.push(x, y, z);
+    uvs.push(i / segments * 3, j / rows);
   }
-
-  for (let i = 0; i < segments; i++) {
-    for (let j = 0; j < rows; j++) {
-      const a = i * (rows + 1) + j;
-      const b = a + rows + 1;
-      const c = a + 1;
-      const d = b + 1;
-
-      indices.push(a, b, c);
-      indices.push(b, d, c);
-    }
-  }
-
-  const geometry = new THREE.BufferGeometry();
-
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(vertices, 3)
-  );
-
-  geometry.setAttribute(
-    "uv",
-    new THREE.Float32BufferAttribute(uvs, 2)
-  );
-
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-
-  const beach = new THREE.Mesh(geometry, sandMaterial);
-  beach.receiveShadow = true;
-
-  scene.add(beach);
 }
-
-createBeachStrip("north");
-createBeachStrip("south");
-createBeachStrip("east");
-createBeachStrip("west");
-
-console.log("STORM CITY: Natural beaches created!");
-console.log("STORM CITY: Surrounding ocean loaded!");
-  
 // اللاعب
 const player = new THREE.Group();
 scene.add(player);
