@@ -973,6 +973,21 @@ console.table(elevatorGroups);
   }
 }
 
+    const elevatorA = stormTower.getObjectByName("Elevator_A_Car");
+
+if (elevatorA) {
+  console.log("ELEVATOR A GROUP:", elevatorA.position);
+  console.log("ELEVATOR A CHILDREN:");
+
+  elevatorA.children.forEach((child) => {
+    console.log(
+      child.name,
+      child.type,
+      child.position
+    );
+  });
+}
+
     scene.add(stormTower);
 
     console.log("STORM TOWER loaded!");
