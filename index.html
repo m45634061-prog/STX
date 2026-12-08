@@ -867,7 +867,15 @@ function updateCamera() {
 function updateStormDayNight(delta) {
   stormTime = (stormTime + delta) % stormCycleDuration;
 
-  const isDay = stormTime < stormDayDuration;
+  const dayProgress = stormTime / stormDayDuration;
+const isDay = stormTime < stormDayDuration;
+const twilight = Math.max(
+  0,
+  1 - Math.min(
+    Math.abs(dayProgress - 1),
+    Math.abs(dayProgress)
+  ) * 12
+);
 
   let progress;
   let sunDirection;
