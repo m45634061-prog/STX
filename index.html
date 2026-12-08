@@ -975,7 +975,8 @@ function updateCamera() {
 function updateStormDayNight(delta) {
   // دوران السماء الموحدة
 starField.rotation.y += delta * 0.0008;
-  stormTime = (stormTime + delta) % stormCycleDuration;
+  // توقيت عالمي موحد لجميع لاعبي STORM CITY
+stormTime = (Date.now() / 1000) % stormCycleDuration;
 
   const isDay = stormTime < stormDayDuration;
 
