@@ -822,9 +822,9 @@ if (modelReady && turnInput === 0) {
   );
 }
 
-// الأسهم لتدوير الشخصية
 if (modelReady && turnInput !== 0) {
   player.rotation.y += turnInput * turnSpeed * delta;
+  cameraAngle = player.rotation.y - Math.PI;
 }
 
 // حساب الحركة
