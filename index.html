@@ -913,6 +913,12 @@ const twilight = Math.max(
 
   sunPosition.copy(sunDirection);
 
+  sunlight.color.setRGB(
+  1,
+  THREE.MathUtils.lerp(1, 0.55, twilight),
+  THREE.MathUtils.lerp(1, 0.2, twilight)
+);
+
   sky.material.uniforms["sunPosition"].value.copy(sunPosition);
 
   sunlight.position.copy(sunPosition).multiplyScalar(100);
