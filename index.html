@@ -918,6 +918,20 @@ stormTower.traverse((object) => {
 
 console.table(elevatorParts);
 
+    stormTower.traverse((object) => {
+  if (object.name === "ElevatorCar_1") {
+    let parent = object.parent;
+    const path = [];
+
+    while (parent && parent !== stormTower) {
+      path.push(parent.name || "بدون اسم");
+      parent = parent.parent;
+    }
+
+    console.log("ELEVATOR HIERARCHY:", path);
+  }
+});
+
     scene.add(stormTower);
 
     console.log("STORM TOWER loaded!");
