@@ -811,7 +811,7 @@ const speed = isRunning ? 8 : 4.5;
 const turnSpeed = 3.0;
 
 // اتجاه الشخصية يتبع اتجاه الكاميرا
-if (modelReady && (Math.abs(forward) > 0.05 || Math.abs(sideways) > 0.05)) {
+if (modelReady && turnInput === 0) {
   const targetRotation = cameraAngle + Math.PI;
 
   player.rotation.y = THREE.MathUtils.damp(
