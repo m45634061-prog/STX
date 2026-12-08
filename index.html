@@ -1063,6 +1063,8 @@ function animate() {
   const delta = Math.min(clock.getDelta(), 0.05);
   
   updateStormDayNight(delta);
+  // إبقاء قبة النجوم محيطة بالكاميرا
+starField.position.copy(camera.position);
 
   if (mixer) {
     mixer.update(delta);
