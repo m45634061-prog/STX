@@ -822,7 +822,7 @@ if (modelReady && turnInput === 0) {
   );
 }
 
-if (modelReady && turnInput !== 0) {
+const turnSpeed = 1.5;
   player.rotation.y += turnInput * turnSpeed * delta;
   cameraAngle = player.rotation.y - Math.PI;
 }
