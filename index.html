@@ -619,6 +619,7 @@ window.addEventListener("pointerup", () => {
   dragging = false;
 });
 
+
 window.addEventListener("pointermove", (event) => {
   if (!dragging) return;
 
@@ -628,7 +629,7 @@ window.addEventListener("pointermove", (event) => {
   cameraAngle -= dx * 0.004;
 
   cameraPitch = THREE.MathUtils.clamp(
-  cameraAngle -= dx * 0.004;
+    cameraPitch + dy * 0.002,
     -0.15,
     0.85
   );
@@ -636,6 +637,7 @@ window.addEventListener("pointermove", (event) => {
   lastX = event.clientX;
   lastY = event.clientY;
 });
+
 
 // عصا الهاتف
 const joystick = document.getElementById("joystick");
