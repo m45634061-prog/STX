@@ -145,9 +145,27 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 // المشهد
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x888888);
-scene.fog = new THREE.Fog(0x888888, 350, 1300);
+// سماء STORM CITY
+const sky = new Sky();
+sky.scale.setScalar(450000);
+scene.add(sky);
 
+sky.material.uniforms["turbidity"].value = 8;
+sky.material.uniforms["rayleigh"].value = 2;
+sky.material.uniforms["mieCoefficient"].value = 0.005;
+sky.material.uniforms["mieDirectionalG"].value = 0.8;
+
+// موقع الشمس في السماء
+const sunPosition = new THREE.Vector3();
+
+const phi = THREE.MathUtils.degToRad(65);
+const theta = THREE.MathUtils.degToRad(180);
+
+sunPosition.setFromSphericalCoords(1, phi, theta);
+
+sky.material.uniforms["sunPosition"].value.copy(sunPosition);
+
+scene.fog = new THREE.Fog(0x9bc9e8, 350, 1300);
 // الكاميرا
 const camera = new THREE.PerspectiveCamera(
   70,
