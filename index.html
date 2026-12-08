@@ -187,8 +187,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
 // الإضاءة
-scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 2));
-
+scene.add(new THREE.HemisphereLight(0xffffff, 0x789b70, 2.5));
 const sunlight = new THREE.DirectionalLight(0xffffff, 2);
 sunlight.position.copy(sunPosition).multiplyScalar(100);
 sunlight.castShadow = true;
