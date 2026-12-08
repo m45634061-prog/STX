@@ -188,7 +188,7 @@ document.body.appendChild(renderer.domElement);
 
 // الإضاءة
 scene.add(new THREE.HemisphereLight(0xffffff, 0x789b70, 2.5));
-const sunlight = new THREE.DirectionalLight(0xffffff, 2);
+const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
 sunlight.position.copy(sunPosition).multiplyScalar(100);
 sunlight.castShadow = true;
 sunlight.shadow.mapSize.set(2048, 2048);
