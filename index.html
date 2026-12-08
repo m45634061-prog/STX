@@ -489,7 +489,7 @@ loader.load(
     const size = new THREE.Vector3();
     box.getSize(size);
 
-const scale = 0.8 / Math.max(size.y, 0.001);
+const scale = 0.6 / Math.max(size.y, 0.001);
     model.scale.setScalar(scale);
 
     const scaledBox = new THREE.Box3().setFromObject(model);
