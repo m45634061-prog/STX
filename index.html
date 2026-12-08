@@ -973,6 +973,8 @@ function updateCamera() {
 // ======================================
 
 function updateStormDayNight(delta) {
+  // دوران السماء الموحدة
+starField.rotation.y += delta * 0.0008;
   stormTime = (stormTime + delta) % stormCycleDuration;
 
   const isDay = stormTime < stormDayDuration;
