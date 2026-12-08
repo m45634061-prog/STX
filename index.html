@@ -932,6 +932,28 @@ console.table(elevatorParts);
   }
 });
 
+    const elevatorGroups = [];
+
+stormTower.traverse((object) => {
+  if (/^Elevator_[ABC]_Car$/.test(object.name)) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    elevatorGroups.push({
+      name: object.name,
+      x: center.x.toFixed(2),
+      y: center.y.toFixed(2),
+      z: center.z.toFixed(2),
+      width: size.x.toFixed(2),
+      height: size.y.toFixed(2),
+      depth: size.z.toFixed(2)
+    });
+  }
+});
+
+console.table(elevatorGroups);
+
     scene.add(stormTower);
 
     console.log("STORM TOWER loaded!");
