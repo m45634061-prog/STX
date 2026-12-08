@@ -919,15 +919,21 @@ const twilight = Math.max(
   THREE.MathUtils.lerp(1, 0.2, twilight)
 );
 
-  sky.material.uniforms["sunPosition"].value.copy(sunPosition);
+ sky.material.uniforms["sunPosition"].value.copy(sunPosition);
 
-  sunlight.position.copy(sunPosition).multiplyScalar(100);
-  sunlight.intensity = THREE.MathUtils.lerp(
+sky.material.uniforms["rayleigh"].value = THREE.MathUtils.lerp(
+  2,
+  4,
+  twilight
+);
+
+sunlight.position.copy(sunPosition).multiplyScalar(100);
+
+sunlight.intensity = THREE.MathUtils.lerp(
   isDay ? 2.5 : 0.03,
   0.8,
   twilight
 );
-
 hemisphereLight.intensity = THREE.MathUtils.lerp(
   isDay ? 2.5 : 0.18,
   0.7,
