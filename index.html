@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -127,7 +126,7 @@ canvas {
 <body>
 
 <div id="loading">جاري تحميل عالم STORM CITY...</div>
-<div id="message">W A S D للحركة — اسحب الماوس لتدوير الكاميرا</div>
+<div id="message">الأسهم: ↑ ↓ للحركة و ← → للالتفاف — W A S D للحركة — اسحب الماوس لتدوير الكاميرا</div>
 
 <div id="controls">
   <div id="joystick">
@@ -140,8 +139,8 @@ canvas {
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-  import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
-  import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 // المشهد
 const scene = new THREE.Scene();
@@ -152,8 +151,8 @@ scene.fog = new THREE.Fog(0x888888, 350, 1300);
 const camera = new THREE.PerspectiveCamera(
   70,
   window.innerWidth / window.innerHeight,
- 0.1,
-1500
+  0.1,
+  1500
 );
 
 // المحرك
@@ -178,7 +177,6 @@ sunlight.shadow.mapSize.set(2048, 2048);
 scene.add(sunlight);
 
 // أرضية المدينة
-
 const grassTextureLoader = new THREE.TextureLoader();
 
 const groundMaterial = new THREE.MeshStandardMaterial({
@@ -192,7 +190,6 @@ grassTextureLoader.load(
   (texture) => {
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
-
     texture.repeat.set(100, 100);
     texture.colorSpace = THREE.SRGBColorSpace;
 
@@ -212,10 +209,7 @@ grassTextureLoader.load(
 // ======================================
 
 function createStormTerrain() {
-  const geometry = new THREE.PlaneGeometry(
-    1000, 1000, 200, 200
-  );
-
+  const geometry = new THREE.PlaneGeometry(1000, 1000, 200, 200);
   const positions = geometry.attributes.position;
 
   function hill(x, z, cx, cz, radius, height) {
@@ -234,24 +228,18 @@ function createStormTerrain() {
       Math.sin(x * 0.012) * Math.cos(z * 0.009) * 5 +
       Math.sin(z * 0.018 + x * 0.006) * 3;
 
-    // تلال طبيعية
     height += hill(x, z, -260, -180, 130, 32);
     height += hill(x, z, 250, 170, 150, 27);
     height += hill(x, z, -180, 260, 120, 22);
     height += hill(x, z, 300, -250, 140, 30);
 
-    // مناطق منخفضة
     height -= hill(x, z, 20, -300, 170, 9);
     height -= hill(x, z, -320, 100, 130, 7);
 
-    // إبقاء مركز المدينة مستوياً
     const distance = Math.sqrt(x * x + z * z);
-    const blend = THREE.MathUtils.smoothstep(
-      distance, 85, 190
-    );
+    const blend = THREE.MathUtils.smoothstep(distance, 85, 190);
 
     height *= blend;
-
     positions.setZ(i, height);
   }
 
@@ -263,11 +251,12 @@ const ground = new THREE.Mesh(
   createStormTerrain(),
   groundMaterial
 );
-  
+
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
-  // ======================================
+
+// ======================================
 // STORM CITY - SURROUNDING OCEAN
 // ======================================
 
@@ -279,17 +268,16 @@ const oceanMaterial = new THREE.MeshStandardMaterial({
   metalness: 0.25
 });
 
-const ocean = new THREE.Mesh(
-  oceanGeometry,
-  oceanMaterial
-);
-
+const ocean = new THREE.Mesh(oceanGeometry, oceanMaterial);
 ocean.rotation.x = -Math.PI / 2;
 ocean.position.y = -8;
 ocean.receiveShadow = true;
-
 scene.add(ocean);
-  // STORM CITY - BEACH SAND TEXTURE
+
+// ======================================
+// STORM CITY - BEACH SAND MATERIAL
+// ======================================
+
 const sandTextureLoader = new THREE.TextureLoader();
 
 const sandMaterial = new THREE.MeshStandardMaterial({
@@ -298,40 +286,8 @@ const sandMaterial = new THREE.MeshStandardMaterial({
   metalness: 0,
   side: THREE.DoubleSide
 });
-function createBeachFencePost(x, z, height = 1.4) {
-  const post = new THREE.Mesh(
-    new THREE.BoxGeometry(0.18, height, 0.18),
-    beachFenceMaterial
-  );
 
-  const groundY = getStormTerrainHeight(x, z);
-
-  post.position.set(
-    x,
-    groundY + height / 2,
-    z
-  );
-
-  post.castShadow = true;
-  post.receiveShadow = true;
-
-  scene.add(post);
-}
-sandTextureLoader.load(
-  encodeURI("./Sable doré sculpté par le vent.png"),
-  (texture) => {
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.wrapT = THREE.RepeatWrapping;
-texture.repeat.set(8, 8);
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    sandMaterial.map = texture;
-    sandMaterial.needsUpdate = true;
-
-    console.log("STORM CITY: Beach sand loaded!");
-  }
-);
-  // ======================================
+// ======================================
 // STORM CITY - WOODEN BEACH FENCE
 // ======================================
 
@@ -340,6 +296,41 @@ const beachFenceMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.9,
   metalness: 0
 });
+
+function createBeachFencePost(x, z, height = 1.4) {
+  const post = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, height, 0.18),
+    beachFenceMaterial
+  );
+
+  const groundY = getStormTerrainHeight(x, z);
+
+  post.position.set(x, groundY + height / 2, z);
+  post.castShadow = true;
+  post.receiveShadow = true;
+  scene.add(post);
+}
+
+// تحميل صورة الرمل
+sandTextureLoader.load(
+  encodeURI("./Sable doré sculpté par le vent.png"),
+  (texture) => {
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(8, 8);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    sandMaterial.map = texture;
+    sandMaterial.needsUpdate = true;
+
+    console.log("STORM CITY: Beach sand loaded!");
+  },
+  undefined,
+  (error) => {
+    console.error("Beach sand texture error:", error);
+  }
+);
+
 // ======================================
 // STORM CITY - NATURAL SAND BEACHES
 // ======================================
@@ -348,48 +339,92 @@ function createBeachStrip(side) {
   const segments = 100;
   const rows = 10;
   const beachWidth = 65;
+
   const vertices = [];
   const uvs = [];
   const indices = [];
-for (let i = 0; i <= segments; i++) {
-  const t = -500 + (i / segments) * 1000;
 
-  for (let j = 0; j <= rows; j++) {
-    const inward = (j / rows) * beachWidth;
+  for (let i = 0; i <= segments; i++) {
+    const t = -500 + (i / segments) * 1000;
 
-    let x = t;
-    let z = t;
+    for (let j = 0; j <= rows; j++) {
+      const inward = (j / rows) * beachWidth;
 
-    if (side === "north") {
-      x = t;
-      z = -500 - inward;
-    } else if (side === "south") {
-      x = t;
-      z = 500 + inward;
-    } else if (side === "west") {
-      x = -500 - inward;
-      z = t;
-    } else if (side === "east") {
-      x = 500 + inward;
-      z = t;
+      let x = t;
+      let z = t;
+
+      if (side === "north") {
+        x = t;
+        z = -500 - inward;
+      } else if (side === "south") {
+        x = t;
+        z = 500 + inward;
+      } else if (side === "west") {
+        x = -500 - inward;
+        z = t;
+      } else if (side === "east") {
+        x = 500 + inward;
+        z = t;
+      }
+
+      const edgeX = THREE.MathUtils.clamp(x, -500, 500);
+      const edgeZ = THREE.MathUtils.clamp(z, -500, 500);
+
+      const edgeHeight = getStormTerrainHeight(edgeX, edgeZ);
+      const beachProgress = inward / beachWidth;
+
+      const y = THREE.MathUtils.lerp(
+        edgeHeight,
+        -8,
+        beachProgress
+      ) + 0.03;
+
+      vertices.push(x, y, z);
+      uvs.push((i / segments) * 3, j / rows);
     }
-
-    const edgeX = THREE.MathUtils.clamp(x, -500, 500);
-    const edgeZ = THREE.MathUtils.clamp(z, -500, 500);
-
-    const edgeHeight = getStormTerrainHeight(edgeX, edgeZ);
-    const beachProgress = inward / beachWidth;
-
-    const y = THREE.MathUtils.lerp(
-      edgeHeight,
-      -8,
-      beachProgress
-    ) + 0.03;
-
-    vertices.push(x, y, z);
-    uvs.push(i / segments * 3, j / rows);
   }
+
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < rows; j++) {
+      const a = i * (rows + 1) + j;
+      const b = (i + 1) * (rows + 1) + j;
+      const c = a + 1;
+      const d = b + 1;
+
+      indices.push(a, b, c);
+      indices.push(b, d, c);
+    }
+  }
+
+  const beachGeometry = new THREE.BufferGeometry();
+
+  beachGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(vertices, 3)
+  );
+
+  beachGeometry.setAttribute(
+    "uv",
+    new THREE.Float32BufferAttribute(uvs, 2)
+  );
+
+  beachGeometry.setIndex(indices);
+  beachGeometry.computeVertexNormals();
+
+  const beach = new THREE.Mesh(beachGeometry, sandMaterial);
+  beach.receiveShadow = true;
+  beach.castShadow = false;
+  scene.add(beach);
+
+  console.log(`STORM CITY: ${side} beach created!`);
+  return beach;
 }
+
+createBeachStrip("north");
+createBeachStrip("south");
+createBeachStrip("east");
+createBeachStrip("west");
+
 // اللاعب
 const player = new THREE.Group();
 scene.add(player);
@@ -407,7 +442,12 @@ function playAnimation(name, loop = true) {
 
   if (!next || next === currentAction) return;
 
+  if (currentAction) {
+    currentAction.fadeOut(0.2);
+  }
+
   next.reset();
+  next.fadeIn(0.2);
   next.setLoop(
     loop ? THREE.LoopRepeat : THREE.LoopOnce,
     loop ? Infinity : 1
@@ -416,33 +456,40 @@ function playAnimation(name, loop = true) {
   next.clampWhenFinished = !loop;
   next.play();
 
-  if (currentAction) {
-    next.crossFadeFrom(currentAction, 0.2, true);
-  }
-
   currentAction = next;
 }
 
-// البحث عن الحركة حسب اسمها
+// البحث عن حركة بالاسم
 function findAnimation(names, keywords) {
   return names.find((name) =>
-    keywords.some((keyword) => name.toLowerCase().includes(keyword))
+    keywords.some((keyword) =>
+      name.toLowerCase().includes(keyword)
+    )
   );
 }
 
 // تحميل الشخصية
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 
+const ktx2Loader = new KTX2Loader();
+ktx2Loader.setTranscoderPath(
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/"
+);
+ktx2Loader.detectSupport(renderer);
+loader.setKTX2Loader(ktx2Loader);
+
+// مسار الشخصية
 loader.load(
-"./warrior_storm_city%20(1).glb",
-
+  "./character.glb",
   (gltf) => {
     const model = gltf.scene;
 
     const box = new THREE.Box3().setFromObject(model);
-    const size = box.getSize(new THREE.Vector3());
+    const size = new THREE.Vector3();
+    box.getSize(size);
 
-    const scale = 0.5 / Math.max(size.y, 0.001);
+    const scale = 1.8 / Math.max(size.y, 0.001);
     model.scale.setScalar(scale);
 
     const scaledBox = new THREE.Box3().setFromObject(model);
@@ -457,7 +504,6 @@ loader.load(
 
     player.add(model);
 
-    // قراءة الحركات الموجودة في الملف
     console.log("عدد الحركات:", gltf.animations.length);
 
     gltf.animations.forEach((animation, index) => {
@@ -674,13 +720,13 @@ function updateCamera() {
   const horizontal = Math.cos(cameraPitch) * cameraDistance;
 
   cameraTarget.lerp(
-  new THREE.Vector3(
-    player.position.x,
-    player.position.y + 1.35,
-    player.position.z
-  ),
-  0.12
-);
+    new THREE.Vector3(
+      player.position.x,
+      player.position.y + 1.35,
+      player.position.z
+    ),
+    0.12
+  );
 
   camera.position.set(
     player.position.x + Math.sin(cameraAngle) * horizontal,
@@ -690,7 +736,7 @@ function updateCamera() {
 
   camera.lookAt(cameraTarget);
 }
-  
+
 function getStormTerrainHeight(worldX, worldZ) {
   const x = worldX;
   const z = -worldZ;
@@ -725,7 +771,6 @@ function getStormTerrainHeight(worldX, worldZ) {
   return height * blend;
 }
 
-
 // حلقة اللعبة
 function animate() {
   requestAnimationFrame(animate);
@@ -739,47 +784,80 @@ function animate() {
   let forward = 0;
   let sideways = 0;
 
-  if (keys["KeyW"] || keys["ArrowUp"]) forward += 1;
-  if (keys["KeyS"] || keys["ArrowDown"]) forward -= 1;
-  if (keys["KeyD"] || keys["ArrowRight"]) sideways += 1;
-  if (keys["KeyA"] || keys["ArrowLeft"]) sideways -= 1;
+  // W A S D وعصا الهاتف: حركة بالنسبة لاتجاه الكاميرا
+  if (keys["KeyW"]) forward += 1;
+  if (keys["KeyS"]) forward -= 1;
+  if (keys["KeyD"]) sideways += 1;
+  if (keys["KeyA"]) sideways -= 1;
 
   forward += -joystickY;
   sideways += joystickX;
 
-  const inputLength = Math.hypot(forward, sideways);
+  // الأسهم: ↑ و↓ للتقدم والرجوع، ← و→ للالتفاف
+  const arrowForward =
+    (keys["ArrowUp"] ? 1 : 0) -
+    (keys["ArrowDown"] ? 1 : 0);
+
+  const turnInput =
+    (keys["ArrowRight"] ? 1 : 0) -
+    (keys["ArrowLeft"] ? 1 : 0);
+
+  const isRunning =
+    running || keys["ShiftLeft"] || keys["ShiftRight"];
+
+  const speed = isRunning ? 8 : 4.5;
+  const turnSpeed = 3.0;
+
+  if (modelReady && turnInput !== 0) {
+    player.rotation.y += turnInput * turnSpeed * delta;
+  }
+
+  // منع الحركة القطرية من أن تكون أسرع
+  const inputLength = Math.hypot(forward, sideways, arrowForward);
 
   if (inputLength > 1) {
     forward /= inputLength;
     sideways /= inputLength;
   }
 
-  const isRunning =
-    running || keys["ShiftLeft"] || keys["ShiftRight"];
-
-  const speed = isRunning ? 8 : 4.5;
+  const arrowMove = inputLength > 1
+    ? arrowForward / inputLength
+    : arrowForward;
 
   // الحركة
   if (modelReady && inputLength > 0.05) {
-    const moveX =
+    let moveX =
       -Math.sin(cameraAngle) * forward +
       Math.cos(cameraAngle) * sideways;
 
-    const moveZ =
+    let moveZ =
       -Math.cos(cameraAngle) * forward -
       Math.sin(cameraAngle) * sideways;
+
+    moveX += Math.sin(player.rotation.y) * arrowMove;
+    moveZ += Math.cos(player.rotation.y) * arrowMove;
+
+    const moveLength = Math.hypot(moveX, moveZ);
+
+    if (moveLength > 1) {
+      moveX /= moveLength;
+      moveZ /= moveLength;
+    }
 
     player.position.x += moveX * speed * delta;
     player.position.z += moveZ * speed * delta;
 
-    const targetRotation = Math.atan2(moveX, moveZ);
+    // تدوير تلقائي عند استعمال WASD فقط
+    if (Math.abs(forward) > 0.05 || Math.abs(sideways) > 0.05) {
+      const targetRotation = Math.atan2(moveX, moveZ);
 
-    player.rotation.y = THREE.MathUtils.damp(
-      player.rotation.y,
-      targetRotation,
-      12,
-      delta
-    );
+      player.rotation.y = THREE.MathUtils.damp(
+        player.rotation.y,
+        targetRotation,
+        12,
+        delta
+      );
+    }
   }
 
   // القفز والجاذبية
@@ -796,20 +874,18 @@ function animate() {
   velocityY -= 18 * delta;
   player.position.y += velocityY * delta;
 
- 
-const terrainHeight = getStormTerrainHeight(
-  player.position.x,
-  player.position.z
-);
+  const terrainHeight = getStormTerrainHeight(
+    player.position.x,
+    player.position.z
+  );
 
-if (player.position.y <= terrainHeight) {
-  player.position.y = terrainHeight;
-  velocityY = 0;
-  onGround = true;
-} else {
-  onGround = false;
-}
-
+  if (player.position.y <= terrainHeight) {
+    player.position.y = terrainHeight;
+    velocityY = 0;
+    onGround = true;
+  } else {
+    onGround = false;
+  }
 
   // اختيار الحركة المناسبة
   if (modelReady) {
@@ -831,8 +907,20 @@ if (player.position.y <= terrainHeight) {
     }
   }
 
- updateCamera();
-renderer.render(scene, camera);
+  // بعد ترك الماوس، تلحق الكاميرا بظهر الشخصية بسلاسة
+  if (!dragging) {
+    const cameraBehindPlayer = player.rotation.y + Math.PI;
+
+    cameraAngle = THREE.MathUtils.damp(
+      cameraAngle,
+      cameraBehindPlayer,
+      8,
+      delta
+    );
+  }
+
+  updateCamera();
+  renderer.render(scene, camera);
 }
 
 animate();
