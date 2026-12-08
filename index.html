@@ -954,6 +954,25 @@ stormTower.traverse((object) => {
 
 console.table(elevatorGroups);
 
+    for (const groupName of [
+  "Elevator_A_Car",
+  "Elevator_B_Car",
+  "Elevator_C_Car"
+]) {
+  const group = stormTower.getObjectByName(groupName);
+
+  if (group) {
+    group.traverse((object) => {
+      if (object.name === "ElevatorCar_1") {
+        const box = new THREE.Box3().setFromObject(object);
+        const center = box.getCenter(new THREE.Vector3());
+
+        console.log(groupName, "CABIN POSITION:", center);
+      }
+    });
+  }
+}
+
     scene.add(stormTower);
 
     console.log("STORM TOWER loaded!");
