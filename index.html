@@ -994,6 +994,21 @@ elevatorA.traverse((object) => {
     );
   });
 }
+    const floorPositions = [];
+
+stormTower.traverse((object) => {
+  if (/^ElevatorDoor_A_F\d+_L$/.test(object.name)) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+
+    floorPositions.push({
+      door: object.name,
+      y: center.y.toFixed(2)
+    });
+  }
+});
+
+console.table(floorPositions);
 
     scene.add(stormTower);
 
