@@ -978,6 +978,13 @@ console.table(elevatorGroups);
 if (elevatorA) {
   console.log("ELEVATOR A GROUP:", elevatorA.position);
   console.log("ELEVATOR A CHILDREN:");
+  console.log("DIRECT CHILDREN COUNT:", elevatorA.children.length);
+
+elevatorA.traverse((object) => {
+  if (object !== elevatorA) {
+    console.log("PART:", object.name, object.type, object.position);
+  }
+});
 
   elevatorA.children.forEach((child) => {
     console.log(
