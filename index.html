@@ -1152,6 +1152,9 @@ hemisphereLight.intensity = THREE.MathUtils.lerp(
   moon.visible = !isDay;
   stars.visible = !isDay;
   starMaterial.opacity = isDay ? 0 : 1 - twilight;
+  // إظهار خطوط الكوكبات مع النجوم
+constellationLineMaterial.opacity =
+  isDay ? 0 : 0.65 * (1 - twilight);
 }
 
 // حلقة اللعبة
