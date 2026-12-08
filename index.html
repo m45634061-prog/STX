@@ -427,6 +427,13 @@ createBeachStrip("west");
 
 // اللاعب
 const player = new THREE.Group();
+
+player.position.set(
+  0,
+  getStormTerrainHeight(0, 0),
+  0
+);
+
 scene.add(player);
 
 // نظام الحركات
