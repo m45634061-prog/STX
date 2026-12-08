@@ -1390,9 +1390,10 @@ if (modelReady && inputLength > 0.05) {
 starField.position.copy(camera.position);
 
 renderer.render(scene, camera);
+}
 
+// تشغيل اللعبة
 animate();
-
 // تغيير حجم الشاشة
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
