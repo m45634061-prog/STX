@@ -808,7 +808,7 @@ const isRunning =
   running || keys["ShiftLeft"] || keys["ShiftRight"];
 
 const speed = isRunning ? 8 : 4.5;
-const turnSpeed = 3.0;
+const turnSpeed = 1.5;
 
 // اتجاه الشخصية يتبع اتجاه الكاميرا
 if (modelReady && turnInput === 0) {
@@ -822,7 +822,8 @@ if (modelReady && turnInput === 0) {
   );
 }
 
-const turnSpeed = 1.5;
+// دوران الشخصية والكاميرا معاً
+if (modelReady && turnInput !== 0) {
   player.rotation.y += turnInput * turnSpeed * delta;
   cameraAngle = player.rotation.y - Math.PI;
 }
