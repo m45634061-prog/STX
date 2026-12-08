@@ -916,7 +916,11 @@ const twilight = Math.max(
   sky.material.uniforms["sunPosition"].value.copy(sunPosition);
 
   sunlight.position.copy(sunPosition).multiplyScalar(100);
-  sunlight.intensity = isDay ? 2.5 : 0.03;
+  sunlight.intensity = THREE.MathUtils.lerp(
+  isDay ? 2.5 : 0.03,
+  0.8,
+  twilight
+);
 
   hemisphereLight.intensity = isDay ? 2.5 : 0.18;
 
