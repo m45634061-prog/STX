@@ -896,6 +896,10 @@ loader.load(
   "Tower position:",
   new THREE.Box3().setFromObject(stormTower).getCenter(new THREE.Vector3())
 );
+    console.log(
+  "Tower bottom:",
+  new THREE.Box3().setFromObject(stormTower).min
+);
   },
   undefined,
   (error) => {
