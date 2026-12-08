@@ -329,6 +329,46 @@ const constellationConnections = [
   ["Sheliak", "Sulafat"],
   ["Sulafat", "Vega"]
 ];
+  // ألوان النجوم حسب طبيعتها
+function getStarColor(name) {
+  const colors = {
+    // نجوم زرقاء
+    Rigel: 0x8dbbff,
+    Spica: 0x9fcaff,
+    Vega: 0xb9d8ff,
+    Deneb: 0xa8cfff,
+    Bellatrix: 0x91baff,
+    Alnitak: 0x91baff,
+    Mintaka: 0x91baff,
+    Alnilam: 0x91baff,
+    Acrux: 0x9fcaff,
+    Shaula: 0x9fcaff,
+
+    // نجوم بيضاء
+    Sirius: 0xe5efff,
+    Polaris: 0xffffff,
+    Altair: 0xe5efff,
+    Procyon: 0xfff4df,
+    Capella: 0xfff0cc,
+    Castor: 0xffffff,
+
+    // نجوم صفراء وبرتقالية
+    Arcturus: 0xffbd70,
+    Aldebaran: 0xffa45c,
+    Pollux: 0xffd18a,
+    Hamal: 0xffc078,
+    Menkar: 0xffa66b,
+
+    // نجوم حمراء
+    Betelgeuse: 0xff765c,
+    Antares: 0xff6248,
+
+    // نجوم ذهبية
+    Albireo: 0xffc46b
+  };
+
+  return new THREE.Color(colors[name] || 0xffffff);
+}
 const starPositions = [];
 const starRadius = 850;
 
