@@ -293,6 +293,7 @@ const starCatalog = [
   ["Nunki", 18.922, -26.3]
 ];
 
+// قبة النجوم الموحدة في STORM CITY
 const starPositions = [];
 const starRadius = 850;
 
@@ -321,10 +322,15 @@ const starMaterial = new THREE.PointsMaterial({
   transparent: true,
   opacity: 0
 });
-const stars = new THREE.Points(starGeometry, starMaterial);
-stars.visible = false;
-scene.add(stars);
 
+const stars = new THREE.Points(starGeometry, starMaterial);
+
+// مجموعة القبة السماوية
+const starField = new THREE.Group();
+starField.add(stars);
+scene.add(starField);
+
+stars.visible = false;
 scene.fog = new THREE.Fog(0x9bc9e8, 350, 1300);
 // الكاميرا
 const camera = new THREE.PerspectiveCamera(
