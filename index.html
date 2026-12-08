@@ -535,7 +535,7 @@ const scale = 0.4 / Math.max(size.y, 0.001);
 
     const scaledBox = new THREE.Box3().setFromObject(model);
     model.position.y -= scaledBox.min.y;
-    model.position.y -= 0.08;
+    model.position.y -= 0.015;
 
     model.traverse((object) => {
       if (object.isMesh) {
