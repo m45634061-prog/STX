@@ -1211,6 +1211,35 @@ function animate() {
   requestAnimationFrame(animate);
 
   const delta = Math.min(clock.getDelta(), 0.05);
+  // تلألؤ الشعرى اليمانية Sirius
+const colorAttribute = starGeometry.attributes.color;
+const shimmerTime = Date.now() / 1000;
+
+const colorCycle = (shimmerTime * 0.7) % 1;
+const brightness = 0.8 + 0.2 * Math.sin(shimmerTime * 5);
+
+let red, green, blue;
+
+if (colorCycle < 0.5) {
+  const t = colorCycle * 2;
+  red = 0.4 + 0.6 * t;
+  green = 0.6 + 0.4 * t;
+  blue = 1;
+} else {
+  const t = (colorCycle - 0.5) * 2;
+  red = 1;
+  green = 1 - 0.65 * t;
+  blue = 1 - 0.7 * t;
+}
+
+colorAttribute.setXYZ(
+  0,
+  red * brightness,
+  green * brightness,
+  blue * brightness
+);
+
+colorAttribute.needsUpdate = true;
   
   updateStormDayNight(delta);
   // إبقاء قبة النجوم محيطة بالكاميرا
