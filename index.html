@@ -625,10 +625,10 @@ window.addEventListener("pointermove", (event) => {
   const dx = event.clientX - lastX;
   const dy = event.clientY - lastY;
 
-  cameraAngle -= dx * 0.005;
+  cameraAngle -= dx * 0.004;
 
   cameraPitch = THREE.MathUtils.clamp(
-    cameraPitch + dy * 0.003,
+  cameraAngle -= dx * 0.004;
     -0.15,
     0.85
   );
