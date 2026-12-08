@@ -781,85 +781,76 @@ function animate() {
     mixer.update(delta);
   }
 
-  let forward = 0;
-  let sideways = 0;
+let forward = 0;
+let sideways = 0;
 
-  // W A S D وعصا الهاتف: حركة بالنسبة لاتجاه الكاميرا
-  if (keys["KeyW"]) forward += 1;
-  if (keys["KeyS"]) forward -= 1;
-  if (keys["KeyD"]) sideways += 1;
-  if (keys["KeyA"]) sideways -= 1;
+// الحركة
+if (keys["KeyW"]) forward += 1;
+if (keys["KeyS"]) forward -= 1;
+if (keys["KeyD"]) sideways += 1;
+if (keys["KeyA"]) sideways -= 1;
 
-  forward += -joystickY;
-  sideways += joystickX;
+forward += -joystickY;
+sideways += joystickX;
 
-  // الأسهم: ↑ و↓ للتقدم والرجوع، ← و→ للالتفاف
-  const arrowForward =
-    (keys["ArrowUp"] ? 1 : 0) -
-    (keys["ArrowDown"] ? 1 : 0);
+// الأسهم
+const arrowForward =
+  (keys["ArrowUp"] ? 1 : 0) -
+  (keys["ArrowDown"] ? 1 : 0);
 
-  const turnInput =
-    (keys["ArrowRight"] ? 1 : 0) -
-    (keys["ArrowLeft"] ? 1 : 0);
+const turnInput =
+  (keys["ArrowRight"] ? 1 : 0) -
+  (keys["ArrowLeft"] ? 1 : 0);
 
-  const isRunning =
-    running || keys["ShiftLeft"] || keys["ShiftRight"];
+const isRunning =
+  running || keys["ShiftLeft"] || keys["ShiftRight"];
 
-  const speed = isRunning ? 8 : 4.5;
-  const turnSpeed = 3.0;
+const speed = isRunning ? 8 : 4.5;
+const turnSpeed = 3.0;
 
-  if (modelReady && turnInput !== 0) {
-    player.rotation.y += turnInput * turnSpeed * delta;
-  }
+// اتجاه الشخصية يتبع اتجاه الكاميرا
+if (modelReady && (Math.abs(forward) > 0.05 || Math.abs(sideways) > 0.05)) {
+  const targetRotation = cameraAngle + Math.PI;
 
-  // منع الحركة القطرية من أن تكون أسرع
-  const inputLength = Math.hypot(forward, sideways, arrowForward);
+  player.rotation.y = THREE.MathUtils.damp(
+    player.rotation.y,
+    targetRotation,
+    12,
+    delta
+  );
+}
 
-  if (inputLength > 1) {
-    forward /= inputLength;
-    sideways /= inputLength;
-  }
+// الأسهم لتدوير الشخصية
+if (modelReady && turnInput !== 0) {
+  player.rotation.y += turnInput * turnSpeed * delta;
+}
 
-  const arrowMove = inputLength > 1
-    ? arrowForward / inputLength
-    : arrowForward;
+// حساب الحركة
+let moveForward = forward + arrowForward;
+let moveSideways = sideways;
 
-  // الحركة
-  if (modelReady && inputLength > 0.05) {
-    let moveX =
-      -Math.sin(cameraAngle) * forward +
-      Math.cos(cameraAngle) * sideways;
+const inputLength = Math.hypot(moveForward, moveSideways);
 
-    let moveZ =
-      -Math.cos(cameraAngle) * forward -
-      Math.sin(cameraAngle) * sideways;
+if (inputLength > 1) {
+  moveForward /= inputLength;
+  moveSideways /= inputLength;
+}
 
-    moveX += Math.sin(player.rotation.y) * arrowMove;
-    moveZ += Math.cos(player.rotation.y) * arrowMove;
+// تنفيذ الحركة باتجاه الشخصية
+if (modelReady && inputLength > 0.05) {
+  const moveX =
+    Math.sin(player.rotation.y) * moveForward +
+    Math.cos(player.rotation.y) * moveSideways;
 
-    const moveLength = Math.hypot(moveX, moveZ);
+  const moveZ =
+    Math.cos(player.rotation.y) * moveForward -
+    Math.sin(player.rotation.y) * moveSideways;
 
-    if (moveLength > 1) {
-      moveX /= moveLength;
-      moveZ /= moveLength;
-    }
+  player.position.x += moveX * speed * delta;
+  player.position.z += moveZ * speed * delta;
+}
 
-    player.position.x += moveX * speed * delta;
-    player.position.z += moveZ * speed * delta;
-
-    // تدوير تلقائي عند استعمال WASD فقط
-    if (Math.abs(forward) > 0.05 || Math.abs(sideways) > 0.05) {
-      const targetRotation = Math.atan2(moveX, moveZ);
-
-      player.rotation.y = THREE.MathUtils.damp(
-        player.rotation.y,
-        targetRotation,
-        12,
-        delta
-      );
-    }
-  }
-
+ 
   // القفز والجاذبية
   let justJumped = false;
 
