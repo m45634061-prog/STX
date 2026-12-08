@@ -190,7 +190,7 @@ document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 2));
 
 const sunlight = new THREE.DirectionalLight(0xffffff, 2);
-sunlight.position.set(-10, 20, 10);
+sunlight.position.copy(sunPosition).multiplyScalar(100);
 sunlight.castShadow = true;
 sunlight.shadow.mapSize.set(2048, 2048);
 scene.add(sunlight);
