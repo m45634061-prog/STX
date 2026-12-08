@@ -157,6 +157,12 @@ sky.material.uniforms["mieDirectionalG"].value = 0.8;
 
 // موقع الشمس في السماء
 const sunPosition = new THREE.Vector3();
+  // توقيت اليوم والليل في STORM CITY
+const stormDayDuration = 15 * 60;
+const stormNightDuration = 9 * 60;
+const stormCycleDuration = stormDayDuration + stormNightDuration;
+
+let stormTime = 0;
 
 const phi = THREE.MathUtils.degToRad(65);
 const theta = THREE.MathUtils.degToRad(180);
