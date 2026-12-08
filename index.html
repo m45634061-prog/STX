@@ -425,6 +425,19 @@ starField.add(starGlow);
 // مجموعة القبة السماوية
 const starField = new THREE.Group();
 starField.add(stars);
+  // هالة ضوئية ناعمة للنجوم
+const glowMaterial = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 5,
+  sizeAttenuation: false,
+  transparent: true,
+  opacity: 0.22,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+
+const starGlow = new THREE.Points(starGeometry, glowMaterial);
+starField.add(starGlow);
 
 // ربط أسماء النجوم بمواقعها
 const starPositionByName = new Map();
