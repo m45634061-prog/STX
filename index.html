@@ -892,6 +892,7 @@ loader.load(
 
 stormTower.traverse((object) => {
   if (object.isMesh) {
+    towerCollisionMeshes.push(object);
     object.castShadow = false;
     object.receiveShadow = false;
 
