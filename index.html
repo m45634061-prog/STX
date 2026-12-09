@@ -1024,6 +1024,14 @@ console.table(floorPositions);
 }
 
     scene.add(stormTower);
+    // اختبار فتح باب المصعد A في الطابق الأول
+const doorLeft = stormTower.getObjectByName("ElevatorDoor_A_F1_L");
+const doorRight = stormTower.getObjectByName("ElevatorDoor_A_F1_R");
+
+if (doorLeft && doorRight) {
+  doorLeft.position.z -= 0.65;
+  doorRight.position.z += 0.65;
+}
 
     console.log("STORM TOWER loaded!");
     console.log(
