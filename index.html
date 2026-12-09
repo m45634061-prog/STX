@@ -886,15 +886,18 @@ stormTower.traverse((object) => {
       .setFromObject(object)
       .getSize(new THREE.Vector3());
 
-    towerParts.push({
-      name: object.name || "بدون اسم",
-      width: size.x.toFixed(2),
-      height: size.y.toFixed(2),
-      depth: size.z.toFixed(2)
-    });
-  }
-});
+   const box = new THREE.Box3().setFromObject(object);
+const center = box.getCenter(new THREE.Vector3());
 
+towerParts.push({
+  name: object.name || "بدون اسم",
+  x: center.x.toFixed(2),
+  y: center.y.toFixed(2),
+  z: center.z.toFixed(2),
+  width: size.x.toFixed(2),
+  height: size.y.toFixed(2),
+  depth: size.z.toFixed(2)
+});
 console.table(towerParts);
 
     const elevatorParts = [];
