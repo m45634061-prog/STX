@@ -858,6 +858,19 @@ function findAnimation(names, keywords) {
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 
+// STORM CITY - BUILDING COLLISION SYSTEM
+const towerCollisionMeshes = [];
+
+const floorRaycaster = new THREE.Raycaster();
+const wallRaycaster = new THREE.Raycaster();
+
+const floorRayOrigin = new THREE.Vector3();
+const floorRayDirection = new THREE.Vector3(0, -1, 0);
+const horizontalDirection = new THREE.Vector3();
+
+const playerCollisionRadius = 0.28;
+const maxStepHeight = 0.42;
+
 const ktx2Loader = new KTX2Loader();
 ktx2Loader.setTranscoderPath(
   "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/"
