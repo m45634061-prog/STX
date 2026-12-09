@@ -1009,6 +1009,18 @@ stormTower.traverse((object) => {
 });
 
 console.table(floorPositions);
+    for (const doorName of [
+  "ElevatorDoor_A_F1_L",
+  "ElevatorDoor_A_F1_R"
+]) {
+  const door = stormTower.getObjectByName(doorName);
+
+  if (door) {
+    console.log("DOOR:", doorName);
+    console.log("PARENT:", door.parent?.name);
+    console.log("POSITION:", door.position);
+  }
+}
 
     scene.add(stormTower);
 
