@@ -835,6 +835,18 @@ player.position.set(
   -100
 );
 scene.add(player);
+  // ربط جسم اللاعب بنظام التصادم
+stormPhysics.capsule.start.set(
+  player.position.x,
+  player.position.y + PLAYER_RADIUS,
+  player.position.z
+);
+
+stormPhysics.capsule.end.set(
+  player.position.x,
+  player.position.y + PLAYER_HEIGHT - PLAYER_RADIUS,
+  player.position.z
+);
 
 // نظام الحركات
 let mixer = null;
