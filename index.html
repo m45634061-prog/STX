@@ -1071,11 +1071,7 @@ model.position.y -= 0.20;
 
     player.add(model);
 
-    console.log("عدد الحركات:", gltf.animations.length);
-
-    gltf.animations.forEach((animation, index) => {
-      console.log(index, animation.name);
-    });
+  
 
     if (gltf.animations.length > 0) {
       mixer = new THREE.AnimationMixer(model);
