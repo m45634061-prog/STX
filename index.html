@@ -955,49 +955,12 @@ loader.load(
 
     stormTower.position.set(0, 0, 0);
 
-  const towerParts = [];
-
-stormTower.traverse((object) => {
+ stormTower.traverse((object) => {
   if (object.isMesh) {
     object.castShadow = false;
     object.receiveShadow = false;
-
-    const size = new THREE.Box3()
-      .setFromObject(object)
-      .getSize(new THREE.Vector3());
-
-   const box = new THREE.Box3().setFromObject(object);
-const center = box.getCenter(new THREE.Vector3());
-
-towerParts.push({
-  name: object.name || "بدون اسم",
-  x: center.x.toFixed(2),
-  y: center.y.toFixed(2),
-  z: center.z.toFixed(2),
-  width: size.x.toFixed(2),
-  height: size.y.toFixed(2),
-  depth: size.z.toFixed(2)
-});
   }
 });
-
-console.table(towerParts);
-
-    for (const doorName of [
-  "ElevatorDoor_A_F1_L",
-  "ElevatorDoor_A_F1_R"
-]) {
-  const door = stormTower.getObjectByName(doorName);
-
-  if (door) {
-    console.log("DOOR:", doorName);
-    console.log("PARENT:", door.parent?.name);
-    console.log("POSITION:", door.position);
-    console.log("ROTATION:", door.rotation);
-  }
-}
-    
-console.log("عدد الأجزاء:", towerParts.length);
     scene.add(stormTower);
     // اختبار فتح باب المصعد A في الطابق الأول
 const doorLeft = stormTower.getObjectByName("ElevatorDoor_A_F1_L");
