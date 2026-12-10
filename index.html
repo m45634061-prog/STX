@@ -847,6 +847,53 @@ stormPhysics.capsule.end.set(
   player.position.y + PLAYER_HEIGHT - PLAYER_RADIUS,
   player.position.z
 );
+  // ======================================
+// STORM CITY - COLLISION FUNCTIONS
+// ======================================
+
+function resolvePlayerCollisions() {
+  if (!stormPhysics.ready) return;
+
+  stormPhysics.grounded = false;
+
+  for (let i = 0; i < 5; i++) {
+    const result = stormPhysics.octree.capsuleIntersect(
+      stormPhysics.capsule
+    );
+
+    if (!result) break;
+
+    stormPhysics.capsule.translate(
+      result.normal.clone().multiplyScalar(result.depth)
+    );
+
+    if (result.normal.y > 0.5) {
+      stormPhysics.grounded = true;
+    }
+  }
+}
+
+function syncPlayerCapsule() {
+  stormPhysics.capsule.start.set(
+    player.position.x,
+    player.position.y + PLAYER_RADIUS,
+    player.position.z
+  );
+
+  stormPhysics.capsule.end.set(
+    player.position.x,
+    player.position.y + PLAYER_HEIGHT - PLAYER_RADIUS,
+    player.position.z
+  );
+}
+
+function syncPlayerPosition() {
+  player.position.set(
+    stormPhysics.capsule.start.x,
+    stormPhysics.capsule.start.y - PLAYER_RADIUS,
+    stormPhysics.capsule.start.z
+  );
+}
 
 // نظام الحركات
 let mixer = null;
