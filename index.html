@@ -805,14 +805,25 @@ createBeachStrip("south");
 createBeachStrip("east");
 createBeachStrip("west");
   
-// نظام فيزياء STORM CITY
+// ======================================
+// STORM CITY - PLAYER PHYSICS
+// ======================================
+
+const PLAYER_RADIUS = 0.35;
+const PLAYER_HEIGHT = 1.8;
+const PLAYER_STEP_HEIGHT = 0.35;
+
 const stormPhysics = {
-  radius: 0.35,
-  height: 1.8,
-  velocityY: 0,
   gravity: 20,
+  velocityY: 0,
   grounded: false,
-  colliders: []
+  octree: new Octree(),
+  capsule: new Capsule(
+    new THREE.Vector3(0, PLAYER_RADIUS, 0),
+    new THREE.Vector3(0, PLAYER_HEIGHT - PLAYER_RADIUS, 0),
+    PLAYER_RADIUS
+  ),
+  ready: false
 };
  
 // اللاعب
