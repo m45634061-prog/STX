@@ -803,7 +803,15 @@ createBeachStrip("south");
 createBeachStrip("east");
 createBeachStrip("west");
   
-
+// نظام فيزياء STORM CITY
+const stormPhysics = {
+  radius: 0.35,
+  height: 1.8,
+  velocityY: 0,
+  gravity: 20,
+  grounded: false,
+  colliders: []
+};
  
 // اللاعب
 const player = new THREE.Group();
