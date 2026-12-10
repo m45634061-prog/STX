@@ -1185,6 +1185,14 @@ stormPhysics.octree.fromGraphNode(collisionRoot);
 stormPhysics.ready = true;
 
 console.log("STORM CITY: Optimized collision created!");
+    
+  },
+  undefined,
+  (error) => {
+    console.error("STORM TOWER loading error:", error);
+  }
+);
+
 
 // مسار الشخصية
 loader.load(
