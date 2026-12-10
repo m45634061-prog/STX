@@ -1035,7 +1035,7 @@ console.table(floorPositions);
   }
 }
     
-console.log("أجزاء البرج:", towerParts);
+console.table(towerParts.slice(0, 30));
     scene.add(stormTower);
     // اختبار فتح باب المصعد A في الطابق الأول
 const doorLeft = stormTower.getObjectByName("ElevatorDoor_A_F1_L");
