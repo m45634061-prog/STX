@@ -1035,7 +1035,9 @@ console.table(floorPositions);
   }
 }
     
-console.table(towerParts.slice(0, 30));
+console.table(
+  towerParts.filter(part => !part.name.startsWith("StormTower_Static"))
+);
     scene.add(stormTower);
     // اختبار فتح باب المصعد A في الطابق الأول
 const doorLeft = stormTower.getObjectByName("ElevatorDoor_A_F1_L");
