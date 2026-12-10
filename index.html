@@ -1040,6 +1040,11 @@ addStaticCollision(stormTower);
 collisionRoot.updateMatrixWorld(true);
 
 stormPhysics.octree.fromGraphNode(collisionRoot);
+    console.log(
+  "Tower collision built in:",
+  ((performance.now() - collisionStart) / 1000).toFixed(2),
+  "seconds"
+);
 stormPhysics.ready = true;
 
 console.log("STORM CITY: Optimized collision created!");
