@@ -1522,7 +1522,7 @@ if (inputLength > 1) {
   moveSideways /= inputLength;
 }
 
-// تنفيذ الحركة باتجاه الشخصية
+// تنفيذ الحركة مع فحص التصادم
 if (modelReady && inputLength > 0.05) {
   const moveX =
     Math.sin(player.rotation.y) * moveForward +
@@ -1532,8 +1532,40 @@ if (modelReady && inputLength > 0.05) {
     Math.cos(player.rotation.y) * moveForward -
     Math.sin(player.rotation.y) * moveSideways;
 
-  player.position.x += moveX * speed * delta;
-  player.position.z += moveZ * speed * delta;
+  const nextX = player.position.x + moveX * speed * delta;
+  const nextZ = player.position.z + moveZ * speed * delta;
+
+  const playerBox = new THREE.Box3();
+
+  playerBox.setFromCenterAndSize(
+    new THREE.Vector3(nextX, player.position.y + 0.9, player.position.z),
+    new THREE.Vector3(0.7, 1.8, 0.7)
+  );
+
+  let blockedX = false;
+  let blockedZ = false;
+
+  for (const collider of stormPhysics.colliders) {
+    const boxX = new THREE.Box3().setFromObject(collider);
+    const boxZ = new THREE.Box3().setFromObject(collider);
+
+    playerBox.min.x = nextX - 0.35;
+    playerBox.max.x = nextX + 0.35;
+    playerBox.min.z = player.position.z - 0.35;
+    playerBox.max.z = player.position.z + 0.35;
+
+    if (playerBox.intersectsBox(boxX)) blockedX = true;
+
+    playerBox.min.x = player.position.x - 0.35;
+    playerBox.max.x = player.position.x + 0.35;
+    playerBox.min.z = nextZ - 0.35;
+    playerBox.max.z = nextZ + 0.35;
+
+    if (playerBox.intersectsBox(boxZ)) blockedZ = true;
+  }
+
+  if (!blockedX) player.position.x = nextX;
+  if (!blockedZ) player.position.z = nextZ;
 }
 
  
