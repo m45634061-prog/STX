@@ -1635,7 +1635,12 @@ if (inputLength > 1) {
 }
 
 // تنفيذ الحركة مع فحص التصادم
+// ======================================
+// STORM CITY - PLAYER MOVEMENT COLLISION
+// ======================================
+
 if (modelReady && inputLength > 0.05) {
+
   const moveX =
     Math.sin(player.rotation.y) * moveForward +
     Math.cos(player.rotation.y) * moveSideways;
@@ -1644,40 +1649,32 @@ if (modelReady && inputLength > 0.05) {
     Math.cos(player.rotation.y) * moveForward -
     Math.sin(player.rotation.y) * moveSideways;
 
-  const nextX = player.position.x + moveX * speed * delta;
-  const nextZ = player.position.z + moveZ * speed * delta;
+  const distance = speed * delta;
 
-  const playerBox = new THREE.Box3();
+  syncPlayerCapsule();
 
-  playerBox.setFromCenterAndSize(
-    new THREE.Vector3(nextX, player.position.y + 0.9, player.position.z),
-    new THREE.Vector3(0.7, 1.8, 0.7)
-  );
+  if (stormPhysics.ready) {
 
-  let blockedX = false;
-  let blockedZ = false;
+    stormPhysics.capsule.translate(
+      new THREE.Vector3(moveX * distance, 0, 0)
+    );
 
-  for (const collider of stormPhysics.colliders) {
-    const boxX = new THREE.Box3().setFromObject(collider);
-    const boxZ = new THREE.Box3().setFromObject(collider);
+    resolvePlayerCollisions();
 
-    playerBox.min.x = nextX - 0.35;
-    playerBox.max.x = nextX + 0.35;
-    playerBox.min.z = player.position.z - 0.35;
-    playerBox.max.z = player.position.z + 0.35;
+    stormPhysics.capsule.translate(
+      new THREE.Vector3(0, 0, moveZ * distance)
+    );
 
-    if (playerBox.intersectsBox(boxX)) blockedX = true;
+    resolvePlayerCollisions();
 
-    playerBox.min.x = player.position.x - 0.35;
-    playerBox.max.x = player.position.x + 0.35;
-    playerBox.min.z = nextZ - 0.35;
-    playerBox.max.z = nextZ + 0.35;
+    syncPlayerPosition();
 
-    if (playerBox.intersectsBox(boxZ)) blockedZ = true;
+  } else {
+
+    player.position.x += moveX * distance;
+    player.position.z += moveZ * distance;
+
   }
-
-  if (!blockedX) player.position.x = nextX;
-  if (!blockedZ) player.position.z = nextZ;
 }
 
  
