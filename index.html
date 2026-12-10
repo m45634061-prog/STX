@@ -979,7 +979,8 @@ if (doorLeft && doorRight) {
 // ======================================
 // STORM CITY - OPTIMIZED BUILDING COLLISION
 // ======================================
-
+    
+const collisionStart = performance.now();
 stormTower.updateMatrixWorld(true);
 
 const collisionRoot = new THREE.Group();
