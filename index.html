@@ -1678,6 +1678,7 @@ if (modelReady && inputLength > 0.05) {
 }
 
  
+ 
   // القفز والجاذبية
   let justJumped = false;
 
@@ -1689,8 +1690,16 @@ if (modelReady && inputLength > 0.05) {
 
   jumpPressed = false;
 
+  syncPlayerCapsule();
+
   velocityY -= 18 * delta;
-  player.position.y += velocityY * delta;
+
+  stormPhysics.capsule.translate(
+    new THREE.Vector3(0, velocityY * delta, 0)
+  );
+
+  resolvePlayerCollisions();
+  syncPlayerPosition();
 
   const terrainHeight = getStormTerrainHeight(
     player.position.x,
@@ -1701,9 +1710,14 @@ if (modelReady && inputLength > 0.05) {
     player.position.y = terrainHeight;
     velocityY = 0;
     onGround = true;
+    syncPlayerCapsule();
+  } else if (stormPhysics.grounded) {
+    velocityY = 0;
+    onGround = true;
   } else {
     onGround = false;
   }
+
 
   // اختيار الحركة المناسبة
   if (modelReady) {
