@@ -952,6 +952,11 @@ loader.load(
   "./STORM_TOWER_balcony_doors.glb",
   (gltf) => {
     const stormTower = gltf.scene;
+    console.log(
+  "Tower loaded in:",
+  ((performance.now() - towerLoadStart) / 1000).toFixed(2),
+  "seconds"
+);
 
     stormTower.position.set(0, 0, 0);
 
